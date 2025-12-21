@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import connectDB from "./Config/database.js";
 import eventRoutes from "./Routes/eventRoutes.js";
 import registrationRoutes from "./Routes/registrationRoutes.js";
+import authRoutes from "./Routes/authRoutes.js"
 
 
 dotenv.config();
@@ -12,6 +13,7 @@ const PORT = process.env.PORT;
 
 
 app.use(express.json());
+app.use("/api", authRoutes );
 app.use('/api', eventRoutes);
 app.use('/api', registrationRoutes);
 
